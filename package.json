@@ -1,0 +1,44 @@
+{
+  "name": "uevals",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Unit Entitlement Valuations Pty Limited - uevals.com.au (Next.js)",
+  "engines": {
+    "node": ">=20.9"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "next typegen && tsc --noEmit",
+    "crawl": "node scripts/crawl.mjs",
+    "test:e2e": "playwright test",
+    "check": "npm run typecheck && npm run lint && npm run build",
+    "test:smtp": "node scripts/smtp-test.mjs"
+  },
+  "dependencies": {
+    "@fontsource/inter": "^5.3.1",
+    "@fontsource/plus-jakarta-sans": "^5.3.1",
+    "next": "16.4.6",
+    "nodemailer": "10.6.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "server-only": "0.0.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.0",
+    "@fontsource/instrument-sans": "5.3.1",
+    "@fontsource/newsreader": "5.3.1",
+    "@playwright/test": "1.65.1",
+    "@types/node": "26.6.6",
+    "@types/nodemailer": "8.0.2",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.4.6",
+    "node-html-parser": "9.0.7",
+    "sharp": "0.35.5",
+    "typescript": "6.0.3"
+  }
+}
