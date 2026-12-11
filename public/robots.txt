@@ -1,0 +1,6 @@
+User-Agent: *
+Allow: /
+Disallow: /api/
+
+Host: https://www.uevals.com.au/
+Sitemap: https://www.uevals.com.au/sitemap.xml

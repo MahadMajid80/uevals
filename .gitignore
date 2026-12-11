@@ -1,10 +1,4 @@
 node_modules
-.next
-.env*
-!.env.example
 .mail-outbox
-test-results
-playwright-report
-qa
-next-env.d.ts
-*.tsbuildinfo
+.vercel
+.env*
