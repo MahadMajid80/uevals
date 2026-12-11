@@ -46,9 +46,9 @@ export function validate(v: EnquiryInput): EnquiryErrors {
   const digits = v.phone.replace(/\D/g, "");
   if (!v.phone) e.phone = "Enter a phone number we can call you on.";
   else if (digits.length < 8 || !/^[+\d\s()-]+$/.test(v.phone)) e.phone = "Enter a phone number with at least 8 digits, for example 0418 259 750.";
-  if (v.email && !EMAIL_RE.test(v.email)) e.email = "Enter an email address like name@example.com.";
+  if (!v.email) e.email = "Enter your email address.";
+  else if (!EMAIL_RE.test(v.email)) e.email = "Enter an email address like name@example.com.";
   if (!PREFERENCES.some((p) => p.value === v.preference)) e.preference = "Choose how you'd like us to reply.";
-  else if (v.preference === "email" && !v.email) e.email = "Enter your email address so we can email you back.";
   if (!ENQUIRY_TYPES.some((t) => t.value === v.type)) e.type = "Choose what your enquiry is about.";
   return e;
 }

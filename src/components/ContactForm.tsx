@@ -151,12 +151,11 @@ export function ContactForm() {
       </div>
 
       <div className={`field${errors.email ? " field--error" : ""}`}>
-        <label htmlFor="email">{LABELS.email}</label>
-        <p className="field__hint" id="email-hint">
-          Needed if you&rsquo;d like us to email you back.
-        </p>
+        <label htmlFor="email">
+          {LABELS.email} <span className="req">(required)</span>
+        </label>
         {errors.email ? <p className="field__error" id="email-error">{errors.email}</p> : null}
-        <input id="email" name="email" type="email" autoComplete="email" aria-invalid={!!errors.email} aria-describedby={hint("email", "email-hint")} />
+        <input id="email" name="email" type="email" autoComplete="email" required aria-invalid={!!errors.email} aria-describedby={hint("email")} />
       </div>
 
       <fieldset className="fieldset" id="preference" tabIndex={-1} aria-describedby={err("preference")}>

@@ -126,26 +126,26 @@ test.describe("enquiry form", () => {
     await page.goto("/contact-us/");
     await page.getByRole("button", { name: "Send enquiry" }).click();
     const alert = page.locator(".form-alert");
-    await expect(alert).toContainText("There are problems with 4 fields");
+    await expect(alert).toContainText("There are problems with 5 fields");
     await alert.getByRole("link", { name: "Enter your name." }).click();
     await expect(page.getByLabel("Your name (required)")).toBeFocused();
   });
 
-  test("email reply needs an email address", async ({ page }) => {
+  test("email address is required", async ({ page }) => {
     await page.goto("/contact-us/");
     await page.getByLabel("Your name (required)").fill("Sam Surveyor");
     await page.getByLabel("Phone (required)").fill("0400 000 000");
-    await page.getByLabel("Email me back").check();
+    await page.getByLabel("Call me back").check();
     await page.getByLabel("Valuer's Certificate for a new strata plan").check();
     await page.getByRole("button", { name: "Send enquiry" }).click();
-    await expect(page.locator(".form-alert")).toContainText("Enter your email address so we can email you back.");
+    await expect(page.locator(".form-alert")).toContainText("Enter your email address.");
   });
 
   test("delivers a complete enquiry with the right subject, Reply-To and fields", async ({ page }) => {
     await page.goto("/contact-us/");
     await page.getByLabel("Your name (required)").fill("Jordan Developer");
     await page.getByLabel("Phone (required)").fill("02 9000 0000");
-    await page.getByLabel("Email", { exact: true }).fill("jordan@example.com");
+    await page.getByLabel("Email (required)").fill("jordan@example.com");
     await page.getByLabel("Email me back").check();
     await page.getByLabel("Valuer's Certificate for a strata plan of subdivision").check();
     await page.getByLabel("Strata plan number or property address").fill("SP 12345");
@@ -168,7 +168,7 @@ test.describe("enquiry form", () => {
 
   test("a filled honeypot looks successful but sends nothing", async ({ request }) => {
     const r = await request.post("/api/enquiry/", {
-      data: { name: "Bot", phone: "0400000000", preference: "call", type: "other", company_website: "http://spam.test", startedAt: Date.now() - 10000 },
+      data: { name: "Bot", phone: "0400000000", email: "bot@example.com", preference: "call", type: "other", company_website: "http://spam.test", startedAt: Date.now() - 10000 },
     });
     expect((await r.json()).ok).toBe(true);
     await expect(readdir(OUTBOX)).rejects.toThrow();
@@ -180,6 +180,7 @@ test.describe("enquiry form", () => {
     await page.goto("/contact-us/");
     await page.getByLabel("Your name (required)").fill("No Script");
     await page.getByLabel("Phone (required)").fill("0400 111 222");
+    await page.getByLabel("Email (required)").fill("noscript@example.com");
     await page.getByLabel("Call me back").check();
     await page.getByLabel("Another valuation question").check();
     await page.getByRole("button", { name: "Send enquiry" }).click();
