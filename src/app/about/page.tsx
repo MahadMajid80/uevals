@@ -24,7 +24,7 @@ export default function About() {
         <div className="wrap feature">
           <div className="feature__aside">
             <h2>Why unit entitlements are now set by Qualified Valuers</h2>
-            <Photo name="inspector" className="feature__photo" alt="Valuer taking notes outside a new apartment building" sizes="(min-width: 60em) 40vw, 100vw" />
+            <Photo name="inspector" className="feature__photo" alt="Valuer taking notes on a balcony overlooking apartment buildings" sizes="(min-width: 60em) 40vw, 100vw" />
           </div>
           <div className="prose">
             <p>

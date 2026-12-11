@@ -9,7 +9,7 @@ export const PHOTO_ALT: Record<PhotoName, string> = {
   aerial: "Aerial view of a planned residential community with curving streets",
   walkup: "Three-storey apartment block with balconies and garages",
   balconies: "Apartment building with glass balconies above street trees",
-  inspector: "Valuer in a high-visibility vest taking notes outside a new apartment building",
+  inspector: "Valuer taking notes on a balcony overlooking apartment buildings",
   desk: "Professional reviewing a strata plan drawing at a desk",
 };
 

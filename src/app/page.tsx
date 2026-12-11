@@ -97,7 +97,7 @@ export default function Home() {
       <section className="section section--panel" aria-labelledby="qualified-title">
         <div className="wrap split">
           <div className="split__media">
-            <Photo name="inspector" alt="Valuer taking notes outside a new apartment building" sizes="(min-width: 60em) 50vw, 100vw" />
+            <Photo name="inspector" alt="Valuer taking notes on a balcony overlooking apartment buildings" sizes="(min-width: 60em) 50vw, 100vw" />
             <div className="float-card">
               <span className="icon-chip icon-chip--red">
                 <Icon name="shield" />
