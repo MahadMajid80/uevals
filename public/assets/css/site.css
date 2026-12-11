@@ -2552,3 +2552,14 @@ details[open] > .drawer__summary .drawer__chev {
     display: none;
   }
 }
+
+/* Labels and buttons show a capital at the start of every word, like the headings. */
+.eyebrow,
+.btn,
+.text-link,
+.svc__more,
+.hero__badge,
+.page-head__law,
+.menu-button {
+  text-transform: capitalize;
+}
