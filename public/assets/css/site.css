@@ -4,6 +4,13 @@
 @font-face {
   font-family: "Plus Jakarta Sans";
   font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/plus-jakarta-sans-latin-500-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-style: normal;
   font-weight: 600;
   font-display: swap;
   src: url("../fonts/plus-jakarta-sans-latin-600-normal.woff2") format("woff2");
@@ -2562,4 +2569,10 @@ details[open] > .drawer__summary .drawer__chev {
 .page-head__law,
 .menu-button {
   text-transform: capitalize;
+}
+
+/* Large headings (page titles and section titles) use the lighter semi-bold cut so they don't look heavy at size. */
+h1,
+h2 {
+  font-weight: 500;
 }
