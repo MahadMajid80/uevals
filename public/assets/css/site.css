@@ -122,6 +122,8 @@ h4 {
   line-height: 1.1;
   letter-spacing: -0.02em;
   text-wrap: balance;
+  /* Headings show a capital at the start of every word. */
+  text-transform: capitalize;
 }
 h1 {
   font-size: clamp(2.4rem, 5vw, 4rem);
@@ -523,6 +525,7 @@ a:hover {
     translate 220ms var(--ease);
 }
 .mega-tile__title {
+  text-transform: capitalize;
   font-family: var(--display);
   font-weight: 600;
   font-size: 1.02rem;
