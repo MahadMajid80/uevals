@@ -3574,3 +3574,49 @@ h2 {
     animation: none;
   }
 }
+
+/* ---------- Logo image (header, menu drawer, footer) ---------- */
+.brand--logo {
+  flex: none;
+  line-height: 0;
+}
+.brand__logo {
+  width: auto;
+  height: 1.85rem;
+  max-width: none;
+}
+@media (max-width: 29.99em) {
+  .site-header__inner {
+    gap: 0.6rem;
+  }
+  .menu-button {
+    padding-inline: 0.8rem;
+  }
+}
+@media (min-width: 30em) {
+  .brand__logo {
+    height: 2.6rem;
+  }
+}
+@media (min-width: 75em) {
+  .brand__logo {
+    height: 2.5rem;
+  }
+  .site-header__inner {
+    gap: 1rem;
+  }
+}
+@media (min-width: 75em) and (max-width: 99.99em) {
+  .header-phone {
+    display: none;
+  }
+}
+@media (min-width: 90em) {
+  .brand__logo {
+    height: 2.7rem;
+  }
+}
+.site-footer .brand__logo {
+  height: auto;
+  width: min(100%, 22rem);
+}
