@@ -316,3 +316,198 @@
       });
   });
 })();
+
+/* ---------- BIV-style scroll effects ----------
+   The header progress line runs on every page. On the homepage, sections marked data-scene become
+   pinned scroll scenes on larger screens when motion is allowed; otherwise they stay as plain sections
+   showing their finished state. */
+(function () {
+  var root = document.documentElement;
+  var line = document.querySelector(".scroll-line");
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var big = window.matchMedia("(min-width: 62em) and (min-height: 36em)");
+  var scenes = Array.prototype.slice.call(document.querySelectorAll("[data-scene]"));
+  var ticking = false;
+  var layout = null;
+
+  function clamp(v) {
+    return v < 0 ? 0 : v > 1 ? 1 : v;
+  }
+
+  function enabled() {
+    return scenes.length > 0 && big.matches && !reduce.matches;
+  }
+
+  /* Pieces scene: work out where each flying piece starts (its slot in the house) and lands (its card icon). */
+  function measurePieces(el) {
+    var stage = el.querySelector(".pieces__stage");
+    var stick = el.querySelector(".pin__stick");
+    var grid = el.querySelector(".pcards");
+    if (!stage || !stick || !grid) return null;
+    var sr = stick.getBoundingClientRect();
+    var gr = grid.getBoundingClientRect();
+    var house = Math.min(gr.height * 1.05, 300);
+    var hx = gr.left - sr.left + gr.width / 2;
+    var hy = gr.top - sr.top + gr.height / 2;
+    stage.style.setProperty("--house", house + "px");
+    stage.style.setProperty("--hx", hx + "px");
+    stage.style.setProperty("--hy", hy + "px");
+    var unit = house / 48;
+    var slots = [
+      [13, 22],
+      [24.5, 22],
+      [13, 31],
+      [26.5, 29.5]
+    ];
+    var flyers = Array.prototype.slice.call(stage.querySelectorAll(".fly"));
+    return flyers.map(function (f, i) {
+      var key = f.getAttribute("data-key");
+      var icon = el.querySelector('.pc[data-key="' + key + '"] .pc__icon');
+      var ir = icon.getBoundingClientRect();
+      var size = ir.width;
+      var startSize = 11 * unit * (13 / 11);
+      return {
+        el: f,
+        size: size,
+        sx: hx - house / 2 + (slots[i][0] - 1) * unit,
+        sy: hy - house / 2 + (slots[i][1] - 1) * unit,
+        ss: startSize / size,
+        ex: ir.left - sr.left,
+        ey: ir.top - sr.top,
+        rot: i === 3 ? -9 : 0
+      };
+    });
+  }
+
+  function measure() {
+    layout = {};
+    root.classList.add("scenes-measure");
+    scenes.forEach(function (el) {
+      if (el.getAttribute("data-scene") === "pieces") layout.pieces = measurePieces(el);
+      if (el.getAttribute("data-scene") === "slide") {
+        var track = el.querySelector(".tquotes__track");
+        var shift = Math.max(0, track.scrollWidth - window.innerWidth + 24);
+        el.style.setProperty("--shift", shift + "px");
+      }
+    });
+    root.classList.remove("scenes-measure");
+  }
+
+  function ease(t) {
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  }
+
+  function progressOf(el) {
+    var r = el.getBoundingClientRect();
+    var total = r.height - window.innerHeight;
+    if (total <= 0) return 1;
+    return clamp(-r.top / total);
+  }
+
+  function update() {
+    ticking = false;
+    var max = root.scrollHeight - window.innerHeight;
+    if (line) line.style.setProperty("--scroll", max > 0 ? clamp(window.scrollY / max).toFixed(4) : 0);
+    if (!root.classList.contains("scenes")) return;
+    scenes.forEach(function (el) {
+      var p = progressOf(el);
+      el.style.setProperty("--p", p.toFixed(4));
+      var type = el.getAttribute("data-scene");
+      if (type === "pieces" && layout && layout.pieces) {
+        layout.pieces.forEach(function (f, i) {
+          var t = ease(clamp((p - 0.08 - i * 0.03) / 0.45));
+          var x = f.sx + (f.ex - f.sx) * t;
+          var y = f.sy + (f.ey - f.sy) * t;
+          var s = f.ss + (1 - f.ss) * t;
+          var rot = f.rot * (1 - t) + (1 - t) * t * (i % 2 ? 40 : -40);
+          f.el.style.transform =
+            "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px) scale(" + s.toFixed(3) + ") rotate(" + rot.toFixed(1) + "deg)";
+          f.el.style.transformOrigin = "0 0";
+        });
+      } else if (type === "words") {
+        var words = el.querySelectorAll(".w");
+        var lit = Math.round(clamp(p * 1.15) * words.length);
+        for (var i = 0; i < words.length; i++) words[i].classList.toggle("is-lit", i < Math.max(lit, 9));
+      } else if (type === "process") {
+        var stage = Math.min(4, Math.floor(p * 4.6) + 1);
+        el.querySelectorAll(".pstep").forEach(function (s, i) {
+          s.classList.toggle("is-on", i < stage);
+        });
+        el.querySelectorAll(".iso-floor").forEach(function (f, i) {
+          f.classList.toggle("is-built", p > i * 0.16);
+        });
+        var roof = el.querySelector(".iso-roof");
+        if (roof) roof.classList.toggle("is-built", p > 0.62);
+        var cert = el.querySelector(".iso-cert");
+        if (cert) cert.classList.toggle("is-built", p > 0.7);
+        var piece = el.querySelector(".iso-piece");
+        if (piece) piece.classList.toggle("is-built", p > 0.82);
+      }
+    });
+  }
+
+  function request() {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(update);
+    }
+  }
+
+  function setup() {
+    var on = enabled();
+    root.classList.toggle("scenes", on);
+    if (!on) {
+      scenes.forEach(function (el) {
+        el.style.removeProperty("--p");
+        el.querySelectorAll(".is-on,.is-built").forEach(function (n) {
+          n.classList.remove("is-on", "is-built");
+        });
+        el.querySelectorAll(".pstep").forEach(function (s) {
+          s.classList.add("is-on");
+        });
+      });
+    }
+    if (on) measure();
+    update();
+  }
+
+  window.addEventListener("scroll", request, { passive: true });
+  window.addEventListener("resize", function () {
+    window.clearTimeout(setup._t);
+    setup._t = window.setTimeout(setup, 120);
+  });
+  if (big.addEventListener) {
+    big.addEventListener("change", setup);
+    reduce.addEventListener("change", setup);
+  }
+  window.addEventListener("load", setup);
+  setup();
+
+  /* Numbers count up once when they come into view. */
+  var counters = document.querySelectorAll("[data-count]");
+  if (counters.length && "IntersectionObserver" in window && !reduce.matches) {
+    var io = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          io.unobserve(entry.target);
+          var el = entry.target;
+          var to = parseInt(el.getAttribute("data-count"), 10);
+          var from = parseInt(el.getAttribute("data-from") || "0", 10);
+          var start = null;
+          function step(ts) {
+            if (start === null) start = ts;
+            var t = clamp((ts - start) / 1400);
+            el.textContent = String(Math.round(from + (to - from) * (1 - Math.pow(1 - t, 3))));
+            if (t < 1) window.requestAnimationFrame(step);
+          }
+          window.requestAnimationFrame(step);
+        });
+      },
+      { threshold: 0.6 }
+    );
+    counters.forEach(function (c) {
+      io.observe(c);
+    });
+  }
+})();

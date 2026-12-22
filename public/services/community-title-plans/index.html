@@ -14,7 +14,7 @@
     <title>Community Title Unit Entitlements | Valuer&#x27;s Certificate</title>
     <link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/assets/css/site.css?v=3c0b177d" />
+    <link rel="stylesheet" href="/assets/css/site.css?v=9bac6043" />
     <meta
       name="description"
       content="Unit entitlement valuations for community, precinct and neighbourhood plans under the Community Land Development Act 2021, by a Qualified Valuer."
@@ -103,16 +103,8 @@
         "publisher": { "@id": "https://www.uevals.com.au/#organization" }
       }
     </script>
-    <div class="topbar">
-      <div class="wrap topbar__inner">
-        <p>Qualified Valuers for NSW strata and community title plans</p>
-        <ul>
-          <li>8 am to 8 pm, seven days</li>
-          <li><a href="mailto:uevals@uevals.com.au">uevals@uevals.com.au</a></li>
-        </ul>
-      </div>
-    </div>
     <header class="site-header">
+      <div class="scroll-line" aria-hidden="true"><span></span></div>
       <div class="wrap site-header__inner">
         <a class="brand" aria-label="Unit Entitlement Valuations, valuers since 1984, home" href="/"
           ><svg class="brand__mark" viewBox="0 0 48 48" aria-hidden="true">
@@ -342,7 +334,7 @@
                   d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"
                 ></path></svg></span
             ><span class="header-phone__text"><small>Call a valuer</small>0418 259 750</span></a
-          ><a class="btn btn--primary" href="/contact-us/">Contact us</a>
+          ><a class="btn btn--primary" href="/contact-us/">Request a valuation</a>
         </div>
         <button type="button" class="menu-button" aria-haspopup="dialog">
           <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
@@ -517,7 +509,7 @@
           fetchpriority="high"
           decoding="async"
         />
-        <div class="wrap page-head__inner">
+        <div class="wrap page-head__inner"><svg class="page-head__mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M5 23.5 24 8l19 15.5" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 20.5V42h28V20.5" fill="none" stroke="#ffffff" stroke-width="1" stroke-linejoin="round"/><g fill="#27397a" stroke="#0a1230" stroke-width="0.7" stroke-linejoin="round"><path d="M0 0h3.4a2.1 2.1 0 1 1 4.2 0H11v3.4a2.1 2.1 0 1 1 0 4.2V11H0z" transform="translate(13 22)" fill="#8d97b8"/><path d="M0 0h3.4a2.1 2.1 0 1 1 4.2 0H11v3.4a2.1 2.1 0 1 1 0 4.2V11H0z" transform="translate(24.5 22)" fill="#3a62c9"/><path d="M0 0h3.4a2.1 2.1 0 1 1 4.2 0H11v3.4a2.1 2.1 0 1 1 0 4.2V11H0z" transform="translate(13 31)" fill="#e9edf6"/></g><g class="pm-piece"><path d="M0 0h3.4a2.1 2.1 0 1 1 4.2 0H11v3.4a2.1 2.1 0 1 1 0 4.2V11H0z" transform="translate(26.5 29.5) rotate(-9)" fill="#d0281b" stroke="#0a1230" stroke-width="0.7" stroke-linejoin="round"/></g></svg>
           <nav class="crumbs" aria-label="Breadcrumb">
             <ol>
               <li><a href="/">Home</a></li>
@@ -631,7 +623,9 @@
         </div>
       </section>
       <section class="cta" aria-labelledby="cta-title">
-        <img
+        <div class="wrap">
+          <div class="cta__card">
+            <img
           class="cta__photo"
           src="/images/photos/skyline-1200.webp"
           srcset="/images/photos/skyline-640.webp 640w, /images/photos/skyline-1200.webp 1200w, /images/photos/skyline-2000.webp 2000w"
@@ -642,7 +636,7 @@
           loading="lazy"
           decoding="async"
         />
-        <div class="wrap cta__grid">
+            <div class="cta__grid">
           <div>
             <h2 id="cta-title">Need a Valuer&#x27;s Certificate for your plan?</h2>
             <p>
@@ -651,8 +645,8 @@
             </p>
           </div>
           <div class="cta__actions">
-            <a class="btn btn--primary btn--lg" href="/contact-us/">Request a valuation</a
-            ><a class="btn btn--light btn--lg" href="tel:+61418259750"
+            <a class="btn btn--white btn--lg" href="/contact-us/">Request a valuation</a
+            ><a class="btn btn--outline btn--lg" href="tel:+61418259750"
               ><svg
                 viewBox="0 0 24 24"
                 aria-hidden="true"
@@ -667,6 +661,8 @@
                 ></path></svg
               >0418 259 750</a
             >
+          </div>
+        </div>
           </div>
         </div>
       </section>
@@ -749,6 +745,6 @@
         </div>
       </div>
     </footer>
-    <script src="/assets/js/site.js?v=4de6689e" defer></script>
+    <script src="/assets/js/site.js?v=74e4d04a" defer></script>
   </body>
 </html>
