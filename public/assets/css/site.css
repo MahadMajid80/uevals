@@ -5201,3 +5201,173 @@ img[src*="/photos/team-"].feature__photo {
     padding-top: clamp(1.5rem, 3vw, 2.75rem);
   }
 }
+
+/* ---------- About: our story ---------- */
+.story {
+  padding-block: clamp(4rem, 8vw, 6.5rem);
+}
+.story__grid {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+  align-items: start;
+}
+@media (min-width: 62em) {
+  .story__grid {
+    grid-template-columns: 0.95fr 1.05fr;
+  }
+  .story__media {
+    position: sticky;
+    top: calc(var(--header-h) + 2rem);
+  }
+}
+.story__photo {
+  position: relative;
+  margin: 0 0 2.5rem;
+}
+.story__photo::before {
+  content: "";
+  position: absolute;
+  inset: 1.5rem -1.5rem -1.5rem 1.5rem;
+  z-index: -1;
+  border-radius: 26px;
+  background: var(--pattern) 0 0 / 120px 120px, var(--navy);
+}
+.story__img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3.4;
+  height: auto;
+  object-fit: cover;
+  object-position: 50% 35%;
+  border-radius: 26px;
+  box-shadow: var(--shadow-lg);
+}
+.story__badge {
+  position: absolute;
+  left: -1rem;
+  bottom: -1.75rem;
+  display: grid;
+  gap: 0.2rem;
+  max-width: 19rem;
+  padding: 1rem 1.25rem;
+  border-left: 4px solid var(--red);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: var(--shadow-lg);
+}
+.story__badge-k {
+  color: var(--navy);
+  font: 500 1.6rem/1 var(--serif);
+}
+.story__badge-v {
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+.story__body h2 {
+  max-width: 20ch;
+  font-size: clamp(2rem, 3.8vw, 3.1rem);
+  margin-bottom: 1.5rem;
+}
+.story__intro {
+  margin: 0 0 2.5rem;
+  padding-left: 1.25rem;
+  border-left: 3px solid var(--slate-tint);
+  color: var(--ink);
+  font: 500 clamp(1.2rem, 1.8vw, 1.42rem) / 1.5 var(--serif);
+}
+.mile {
+  position: relative;
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0 0 0 2rem;
+  list-style: none;
+}
+.mile::before {
+  content: "";
+  position: absolute;
+  left: 0.45rem;
+  top: 0.6rem;
+  bottom: 0.6rem;
+  border-left: 2px dashed var(--line-strong);
+}
+.mile__item {
+  position: relative;
+  padding: 1.35rem 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: var(--shadow);
+  transition: transform 180ms var(--ease), border-color 180ms var(--ease);
+}
+.mile__item:hover {
+  transform: translateX(4px);
+  border-color: var(--line-strong);
+}
+.mile__item::before {
+  content: "";
+  position: absolute;
+  left: -2rem;
+  top: 1.6rem;
+  width: 1rem;
+  height: 1rem;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: var(--navy);
+  box-shadow: 0 0 0 1px var(--line-strong);
+}
+.mile__item--last::before {
+  background: var(--red);
+}
+.mile__date {
+  display: inline-block;
+  margin-bottom: 0.6rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: var(--navy-tint);
+  color: var(--navy);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.mile__item--last .mile__date {
+  background: var(--red-tint);
+  color: var(--red-ink);
+}
+.mile__item h3 {
+  margin-bottom: 0.45rem;
+  font-size: 1.3rem;
+}
+.mile__item p {
+  margin: 0;
+  font-size: 0.98rem;
+}
+.story__sign {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 2rem 0 0;
+  color: var(--navy);
+  font: italic 500 clamp(1.3rem, 2vw, 1.6rem) / 1.2 var(--serif);
+}
+.story__sign-icon {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: var(--red);
+  color: #fff;
+}
+.story__sign-icon svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+@media (max-width: 40em) {
+  .story__photo::before {
+    inset: 1rem -0.6rem -1rem 0.6rem;
+  }
+  .story__badge {
+    left: 0.75rem;
+    right: 0.75rem;
+  }
+}
