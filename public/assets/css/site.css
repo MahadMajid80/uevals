@@ -4970,3 +4970,27 @@ body {
     width: min(100%, 22rem);
   }
 }
+
+/* Team photo: taller piece so all three faces stay in frame */
+img[src*="/photos/team-"].pzphoto,
+img[src*="/photos/team-"].page-head__photo {
+  -webkit-mask: url("/images/piece-mask-tall.svg") center / 100% 100% no-repeat;
+  mask: url("/images/piece-mask-tall.svg") center / 100% 100% no-repeat;
+}
+.qual__photo img[src*="/photos/team-"].pzphoto {
+  aspect-ratio: 100 / 124;
+}
+.qual__photo:has(img[src*="/photos/team-"])::before {
+  background-image: url("/images/piece-mask-tall.svg");
+  background-size: 100% 100%;
+}
+@media (min-width: 62em) {
+  img[src*="/photos/team-"].page-head__photo {
+    width: 17rem;
+    height: 21rem;
+  }
+}
+img[src*="/photos/team-"].feature__photo {
+  height: auto;
+  object-position: 50% 30%;
+}
