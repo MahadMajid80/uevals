@@ -511,3 +511,54 @@
     });
   }
 })();
+
+/* ---------- "Last piece" homepage interactions ---------- */
+(function () {
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  /* Sample schedule: table rows and building lots highlight each other. */
+  var sched = document.querySelector(".sched");
+  if (sched) {
+    var set = function (lot) {
+      sched.querySelectorAll("[data-lot]").forEach(function (n) {
+        n.classList.toggle("is-on", lot !== null && n.getAttribute("data-lot") === lot);
+      });
+    };
+    sched.querySelectorAll("[data-lot]").forEach(function (n) {
+      var lot = n.getAttribute("data-lot");
+      n.addEventListener("mouseenter", function () { set(lot); });
+      n.addEventListener("mouseleave", function () { set(null); });
+      n.addEventListener("focus", function () { set(lot); });
+      n.addEventListener("blur", function () { set(null); });
+    });
+  }
+
+  /* Testimonials: previous / next buttons scroll the row by one card. */
+  var vp = document.querySelector(".voices__viewport");
+  if (vp) {
+    document.querySelectorAll(".voices [data-scroll]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var card = vp.querySelector(".voices__track > li");
+        var step = card ? card.getBoundingClientRect().width + 20 : 400;
+        vp.scrollBy({ left: step * parseInt(b.getAttribute("data-scroll"), 10), behavior: reduce.matches ? "auto" : "smooth" });
+      });
+    });
+  }
+
+  /* Hero puzzle tilts slightly toward the pointer. */
+  var art = document.querySelector(".phero__art");
+  var svg = art && art.querySelector(".hpuzzle");
+  if (svg && window.matchMedia("(hover: hover)").matches && !reduce.matches) {
+    art.addEventListener("pointermove", function (e) {
+      var r = art.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width - 0.5;
+      var y = (e.clientY - r.top) / r.height - 0.5;
+      svg.style.setProperty("--ty", (x * 8).toFixed(2) + "deg");
+      svg.style.setProperty("--tx", (-y * 6).toFixed(2) + "deg");
+    });
+    art.addEventListener("pointerleave", function () {
+      svg.style.setProperty("--ty", "0deg");
+      svg.style.setProperty("--tx", "0deg");
+    });
+  }
+})();
