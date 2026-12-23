@@ -4974,14 +4974,14 @@ body {
 /* Team photo: taller piece so all three faces stay in frame */
 img[src*="/photos/team-"].pzphoto,
 img[src*="/photos/team-"].page-head__photo {
-  -webkit-mask: url("/images/piece-mask-tall.svg") center / 100% 100% no-repeat;
-  mask: url("/images/piece-mask-tall.svg") center / 100% 100% no-repeat;
+  -webkit-mask: url("/images/piece-mask-team.svg") center / 100% 100% no-repeat;
+  mask: url("/images/piece-mask-team.svg") center / 100% 100% no-repeat;
 }
 .qual__photo img[src*="/photos/team-"].pzphoto {
   aspect-ratio: 100 / 124;
 }
 .qual__photo:has(img[src*="/photos/team-"])::before {
-  background-image: url("/images/piece-mask-tall.svg");
+  background-image: url("/images/piece-mask-team.svg");
   background-size: 100% 100%;
 }
 @media (min-width: 62em) {
