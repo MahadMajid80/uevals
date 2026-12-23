@@ -5193,3 +5193,11 @@ img[src*="/photos/team-"].feature__photo {
     transform: translateY(-44%) rotate(-3deg);
   }
 }
+
+/* Same breadcrumb and heading position on every inner banner */
+@media (min-width: 62em) {
+  .page-head__inner {
+    justify-content: flex-start;
+    padding-top: clamp(1.5rem, 3vw, 2.75rem);
+  }
+}
