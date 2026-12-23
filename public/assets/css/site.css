@@ -4595,3 +4595,13 @@ body:has(.preloader) .phero {
 body {
   overflow-x: clip;
 }
+.nav__toggle {
+  gap: 0.35rem;
+}
+.nav__chev {
+  display: inline-block;
+  flex: none;
+  width: 0.9rem;
+  height: 0.9rem;
+  opacity: 0.8;
+}
