@@ -4846,3 +4846,127 @@ body {
     border-left: 0;
   }
 }
+
+/* ---------- How a schedule comes together (pinned scene) ---------- */
+.sched2 {
+  --len: 320vh;
+  background:
+    radial-gradient(60rem 40rem at 80% 30%, rgba(58, 98, 201, 0.28), transparent 70%),
+    linear-gradient(160deg, #0a1230 0%, #111d47 60%, #0d1638 100%);
+  color: rgba(255, 255, 255, 0.72);
+}
+.sched2 .label {
+  color: #ff9e93;
+}
+.sched2 .pin__title {
+  max-width: 16ch;
+  color: #fff;
+}
+.sched2 .psteps {
+  gap: 0.25rem;
+}
+.sched2 .pstep {
+  border-top: 0;
+  padding: 0.9rem 0;
+}
+.sched2 .pstep h3 {
+  font-size: 1.3rem;
+}
+.sched2 .pstep p {
+  max-width: 34rem;
+}
+.sched2 .pstep__n {
+  border-color: rgba(255, 255, 255, 0.35);
+  color: rgba(255, 255, 255, 0.75);
+  font-family: var(--sans);
+  font-size: 0.98rem;
+}
+.sched2 .pstep.is-on .pstep__n {
+  border-color: #fff;
+  background: #fff;
+  color: var(--navy);
+}
+.sched2 .pstep:last-child.is-on .pstep__n {
+  border-color: var(--red);
+  background: var(--red);
+  color: #fff;
+}
+.scenes .sched2 .pstep {
+  opacity: 0.32;
+}
+.scenes .sched2 .pstep.is-on {
+  opacity: 1;
+}
+.iso2 {
+  display: block;
+  width: min(100%, 30rem);
+  height: auto;
+  margin-inline: auto;
+  overflow: visible;
+}
+.iso2 .iso-shadow {
+  fill: rgba(3, 7, 22, 0.55);
+}
+.iso2 .iso-face-l {
+  fill: #dfe5f4;
+}
+.iso2 .iso-face-r {
+  fill: #a9b6da;
+}
+.iso2 .iso-win {
+  fill: #33447f;
+}
+.iso2 .iso-win--r {
+  fill: #4a5f9f;
+}
+.iso2 .iso-win--last {
+  fill: var(--red);
+}
+.iso2 .iso2-num {
+  fill: #fff;
+  font: 600 14px/1 var(--sans);
+  text-anchor: middle;
+}
+.iso2 .iso-slab {
+  stroke: #f4f6fc;
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.iso2 .iso-top {
+  fill: #eef2fb;
+  stroke: #ffffff;
+  stroke-width: 1.5;
+}
+.iso2 .iso-rp {
+  stroke: #ffffff;
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+.iso2 .iso-slotp {
+  fill: rgba(208, 40, 27, 0.12);
+  stroke: var(--red);
+  stroke-width: 4;
+  stroke-dasharray: 10 8;
+}
+.iso2 .iso-floor,
+.iso2 .iso-roof,
+.iso2 .iso-cert,
+.iso2 .iso-piece,
+.iso2 .iso-piece__drop {
+  transition: opacity 500ms var(--ease), transform 700ms var(--ease);
+}
+.scenes .sched2 .iso-piece__drop {
+  transform: translateY(-140px);
+}
+.scenes .sched2 .iso-piece.is-built .iso-piece__drop {
+  transform: none;
+  transition-timing-function: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.sched2 .iso-piece {
+  filter: drop-shadow(0 10px 14px rgba(208, 40, 27, 0.45));
+}
+@media (max-width: 61.99em) {
+  .iso2 {
+    width: min(100%, 22rem);
+  }
+}
