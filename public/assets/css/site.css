@@ -4605,3 +4605,68 @@ body {
   height: 0.9rem;
   opacity: 0.8;
 }
+
+/* Sample schedule: building drawn as the same puzzle as the hero */
+.sched__demo {
+  align-items: center;
+}
+.elev-pz {
+  display: block;
+  width: 100%;
+  max-width: 22rem;
+  height: auto;
+  margin-inline: auto;
+  overflow: visible;
+}
+.elev-pz .hp__roof,
+.elev-pz .hp__walls,
+.elev-pz .hp__chim {
+  animation: none;
+}
+.ep path {
+  fill: #fff;
+  stroke: #9aa5c2;
+  stroke-width: 1.3;
+  stroke-linejoin: round;
+  transition: fill 160ms var(--ease);
+}
+.ep:nth-of-type(odd) path {
+  fill: var(--navy-tint);
+}
+.ep text {
+  fill: var(--navy);
+  font: 600 26px/1 var(--sans);
+  text-anchor: middle;
+  transition: fill 160ms var(--ease);
+}
+.ep {
+  cursor: default;
+}
+.ep--last path,
+.ep--last:nth-of-type(odd) path {
+  fill: var(--red-tint);
+  stroke: var(--red);
+}
+.ep--last text {
+  fill: var(--red-ink);
+}
+.ep.is-on path {
+  fill: var(--navy);
+}
+.ep--last.is-on path {
+  fill: var(--red);
+}
+.ep.is-on text {
+  fill: #fff;
+}
+.sched h2 {
+  margin-bottom: 1.25rem;
+}
+@media (min-width: 40em) {
+  .sched__demo {
+    grid-template-columns: 1.1fr 1fr;
+  }
+  .elev-pz {
+    max-width: none;
+  }
+}
