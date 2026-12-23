@@ -5544,3 +5544,104 @@ img[src*="/photos/team-"].feature__photo {
 .vc__mail {
   margin-top: 0;
 }
+
+/* ---------- Homepage: strata legislation timeline ---------- */
+.law {
+  padding-block: clamp(4rem, 8vw, 6.5rem);
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.law__top {
+  display: grid;
+  gap: 1.5rem 4rem;
+  align-items: end;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+@media (min-width: 62em) {
+  .law__top {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.law h2 {
+  max-width: 18ch;
+  font-size: clamp(2rem, 4vw, 3.15rem);
+}
+.law__warn {
+  margin: 0;
+  padding: 1.25rem 1.5rem;
+  border-left: 4px solid var(--red);
+  border-radius: 0 16px 16px 0;
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+.law__warn p {
+  margin: 0 0 0.75rem;
+  color: var(--ink);
+  font: italic 500 1.12rem/1.5 var(--serif);
+}
+.law__warn .text-link {
+  margin: 0;
+}
+.law__list {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 48em) {
+  .law__list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 75em) {
+  .law__list {
+    grid-template-columns: repeat(5, 1fr);
+  }
+  .law__item {
+    position: relative;
+  }
+  .law__item::after {
+    content: "";
+    position: absolute;
+    left: calc(100% + 1px);
+    top: 2.15rem;
+    width: 1rem;
+    border-top: 2px dashed var(--line-strong);
+  }
+  .law__item:last-child::after {
+    content: none;
+  }
+}
+.law__item {
+  padding: 1.35rem 1.35rem 1.5rem;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--navy);
+  border-radius: 16px;
+  background: #fff;
+}
+.law__item--last {
+  border-top-color: var(--red);
+}
+.law__date {
+  display: inline-block;
+  margin-bottom: 0.75rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: var(--navy-tint);
+  color: var(--navy);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.law__item--last .law__date {
+  background: var(--red-tint);
+  color: var(--red-ink);
+}
+.law__item h3 {
+  margin-bottom: 0.5rem;
+  font-size: 1.2rem;
+}
+.law__item p {
+  margin: 0;
+  font-size: 0.93rem;
+}
