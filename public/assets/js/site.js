@@ -516,21 +516,44 @@
 (function () {
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  /* Sample schedule: table rows and building lots highlight each other. */
-  var sched = document.querySelector(".sched");
-  if (sched) {
-    var set = function (lot) {
-      sched.querySelectorAll("[data-lot]").forEach(function (n) {
-        n.classList.toggle("is-on", lot !== null && n.getAttribute("data-lot") === lot);
-      });
+  /* Sample schedule: pick a lot to see its share, levy and vote. */
+  var share = document.querySelector(".share");
+  if (share) {
+    var levy = parseInt(share.getAttribute("data-levy"), 10);
+    var chips = Array.prototype.slice.call(share.querySelectorAll(".lotchip"));
+    var segs = share.querySelectorAll(".share__seg");
+    var out = function (k, v) { share.querySelector('[data-out="' + k + '"]').textContent = v; };
+    var show = function (chip) {
+      var lot = chip.getAttribute("data-lot");
+      var ue = parseInt(chip.getAttribute("data-ue"), 10);
+      var pct = (ue / 100).toFixed(ue % 100 ? (ue % 10 ? 2 : 1) : 0);
+      out("pct", pct);
+      out("lot", "Lot " + lot);
+      out("level", chip.getAttribute("data-level"));
+      out("ue", String(ue));
+      out("levy", "$" + Math.round((levy * ue) / 10000).toLocaleString("en-AU"));
+      out("vote", pct + "%");
+      share.classList.toggle("is-last", lot === "12");
+      segs.forEach(function (s) { s.classList.toggle("is-on", s.getAttribute("data-lot") === lot); });
     };
-    sched.querySelectorAll("[data-lot]").forEach(function (n) {
-      var lot = n.getAttribute("data-lot");
-      n.addEventListener("mouseenter", function () { set(lot); });
-      n.addEventListener("mouseleave", function () { set(null); });
-      n.addEventListener("focus", function () { set(lot); });
-      n.addEventListener("blur", function () { set(null); });
+    var pressed = function () { return share.querySelector('.lotchip[aria-pressed="true"]') || chips[chips.length - 1]; };
+    var pick = function (chip) {
+      chips.forEach(function (c) { c.setAttribute("aria-pressed", c === chip ? "true" : "false"); });
+      show(chip);
+    };
+    chips.forEach(function (c) {
+      c.addEventListener("click", function () { pick(c); });
+      c.addEventListener("mouseenter", function () { show(c); });
+      c.addEventListener("focus", function () { pick(c); });
     });
+    segs.forEach(function (s) {
+      var chip = share.querySelector('.lotchip[data-lot="' + s.getAttribute("data-lot") + '"]');
+      s.addEventListener("mouseenter", function () { show(chip); });
+      s.addEventListener("click", function () { pick(chip); });
+    });
+    share.querySelector(".lotchips").addEventListener("mouseleave", function () { show(pressed()); });
+    share.querySelector(".share__bar").addEventListener("mouseleave", function () { show(pressed()); });
+    show(pressed());
   }
 
   /* Testimonials: previous / next buttons scroll the row by one card. */
