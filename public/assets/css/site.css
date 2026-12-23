@@ -5160,3 +5160,22 @@ img[src*="/photos/team-"].feature__photo {
   outline: 3px solid #fff;
   outline-offset: 3px;
 }
+
+/* Bigger photo in inner page banners */
+@media (min-width: 62em) {
+  .page-head {
+    --ph: clamp(20rem, 28vw, 30rem);
+  }
+  .page-head__inner {
+    padding-right: calc(var(--ph) + 3rem);
+    min-height: calc(var(--ph) * 0.9);
+  }
+  .page-head__photo {
+    width: var(--ph);
+    height: var(--ph);
+  }
+  img[src*="/photos/team-"].page-head__photo {
+    width: calc(var(--ph) * 0.82);
+    height: calc(var(--ph) * 1.02);
+  }
+}
