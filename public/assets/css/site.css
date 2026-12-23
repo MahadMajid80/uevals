@@ -4557,7 +4557,7 @@ body:has(.preloader) .phero {
 @keyframes ph-in {
   from {
     opacity: 0;
-    transform: translateY(-46%) rotate(8deg) scale(0.94);
+    transform: translateY(-42%) rotate(8deg) scale(0.94);
   }
 }
 
@@ -5177,5 +5177,19 @@ img[src*="/photos/team-"].feature__photo {
   img[src*="/photos/team-"].page-head__photo {
     width: calc(var(--ph) * 0.82);
     height: calc(var(--ph) * 1.02);
+  }
+}
+
+/* Tighter inner banners: height follows the visible puzzle piece */
+@media (min-width: 62em) {
+  .page-head {
+    --ph: clamp(18rem, 25vw, 27rem);
+    padding-block: 2rem;
+  }
+  .page-head__inner {
+    min-height: calc(var(--ph) * 0.8);
+  }
+  .page-head__photo {
+    transform: translateY(-44%) rotate(-3deg);
   }
 }
