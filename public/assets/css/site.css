@@ -5371,3 +5371,176 @@ img[src*="/photos/team-"].feature__photo {
     right: 0.75rem;
   }
 }
+
+/* ---------- About: valuer profile cards ---------- */
+.vcards {
+  display: grid;
+  gap: 1.5rem;
+  align-items: stretch;
+}
+@media (min-width: 62em) {
+  .vcards {
+    grid-template-columns: 1.35fr 1fr;
+  }
+}
+.vc {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+.vc__head {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1rem 1.25rem;
+  align-items: center;
+  padding: 1.75rem clamp(1.4rem, 3vw, 2.25rem);
+  background: var(--pattern) 0 0 / 120px 120px, linear-gradient(140deg, #1d2d66 0%, var(--navy-900) 80%);
+  color: rgba(255, 255, 255, 0.75);
+}
+.vc__mono {
+  display: grid;
+  place-items: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--navy);
+  font: 500 1.6rem/1 var(--serif);
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.15);
+}
+.vc--lead .vc__mono {
+  background: var(--red);
+  color: #fff;
+}
+.vc__name {
+  margin: 0 0 0.2rem;
+  color: #fff;
+  font-size: clamp(1.6rem, 2.6vw, 2rem);
+}
+.vc__role {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.98rem;
+}
+.vc__since {
+  grid-column: 1 / -1;
+  justify-self: start;
+  margin: 0;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  color: #fff;
+  font-size: 0.82rem;
+}
+@media (min-width: 40em) {
+  .vc__head {
+    grid-template-columns: auto 1fr auto;
+  }
+  .vc__since {
+    grid-column: auto;
+    justify-self: end;
+    align-self: start;
+  }
+}
+.vc__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1.75rem clamp(1.4rem, 3vw, 2.25rem) 2rem;
+}
+.vc__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+.vc__chips li {
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: var(--navy-tint);
+  color: var(--navy);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+.vc__bio {
+  margin: 0 0 1.5rem;
+  color: var(--ink);
+  font: 500 1.15rem/1.5 var(--serif);
+}
+.vc__list {
+  display: grid;
+  gap: 0;
+  margin: 0 0 1.75rem;
+  padding: 0;
+  list-style: none;
+}
+.vc__list li {
+  display: grid;
+  grid-template-columns: 1.6rem 1fr;
+  gap: 0.75rem;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--line);
+  font-size: 0.97rem;
+}
+.vc__list li::before {
+  content: none;
+}
+.vc__tick {
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background: var(--red-tint);
+  color: var(--red);
+}
+.vc__tick svg {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+.vc__mail {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 0.6rem;
+  margin-top: auto;
+  padding: 0.7rem 1.1rem;
+  border-radius: 999px;
+  background: var(--navy);
+  color: #fff !important;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: background-color 160ms var(--ease);
+}
+.vc__mail:hover {
+  background: var(--navy-900);
+}
+.vc__mail svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+@media (min-width: 40em) {
+  .vc__head {
+    grid-template-columns: auto 1fr;
+  }
+  .vc__since {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+}
+.vcards {
+  align-items: start;
+}
+.vc__mail {
+  margin-top: 0;
+}
